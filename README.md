@@ -1,101 +1,64 @@
-# Flipkart Customer Satisfaction (CSAT) Analysis
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="Flipkart CSAT Analysis — Customer Support Satisfaction EDA" width="100%" />
+</p>
 
-End-to-end exploratory data analysis on 85,907 Flipkart customer support interactions to identify the key drivers of customer satisfaction and surface actionable recommendations for the support operations team.
+<p align="center">
+  <strong>Exploratory data analysis of 85,907 Flipkart customer support interactions to uncover key CSAT drivers.</strong>
+</p>
 
----
-
-## Problem Statement
-
-What factors most significantly influence a customer's satisfaction score after a Flipkart support interaction — and where should the business intervene first?
-
----
-
-## Dataset
-
-| Property | Detail |
-|---|---|
-| Rows | 85,907 support tickets |
-| Columns | 20 features |
-| Target Variable | CSAT Score (1–5) |
-| Key Features | Agent name, Supervisor, Manager, Tenure Bucket, Agent Shift, Channel, Response Time, Handling Time, Product Category, City |
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter Notebook" />
+  <img src="https://img.shields.io/github/last-commit/aswinkj2006/Flipkart-CSAT-Analysis" alt="Last Commit" />
+</p>
 
 ---
 
-## Tools & Libraries
+## Overview
 
-- **Python** — pandas, NumPy
-- **Visualization** — Matplotlib, Seaborn
-- **Environment** — Google Colab
-
----
-
-## Methodology
-
-Followed the **UBM** analysis framework:
-
-- **Univariate** — Distribution of CSAT scores, individual variable profiling
-- **Bivariate** — CSAT vs. Response Time, CSAT vs. Channel, CSAT vs. Tenure Bucket, CSAT vs. Shift
-- **Multivariate** — Supervisor + Agent-level breakdowns, combined shift and tenure interactions
-
-### Data Wrangling Steps
-
-1. Converted `Issue_reported_at` and `issue_responded` to datetime format
-2. Engineered `response_time_mins` from timestamp difference
-3. Removed negative response times (data entry errors)
-4. Removed extreme outliers (>10,000 minutes / ~7 days)
-5. Filtered dataset to 12 analytically relevant columns
-
----
+This project analyzes **85,907** Flipkart customer support tickets (`Customer_support_data.csv`, 20 features) using the **Univariate, Bivariate, and Multivariate (UBM)** framework to identify what drives Customer Satisfaction (CSAT 1–5) and where support operations should intervene first.
 
 ## Key Findings
 
-**1. CSAT Distribution is polarised**
-Scores are heavily skewed toward 5-star ratings, but 1-star ratings form the second-largest group — indicating service inconsistency rather than a uniformly good experience.
+- **Polarized CSAT Distribution**: Scores skew toward 5-star ratings, with 1-star ratings forming the second-largest group.
+- **Response Time**: Longer response times negatively correlate with CSAT; 1-star ratings exhibit wide outlier spreads (up to 4,000–6,000 minutes).
+- **Channel Gap**: Inbound and Outcall channels outperform Email support.
+- **Agent Tenure**: On-Job-Training (0–30 days) agents have the highest 1-star ratio, 61–90 day agents perform best, and >90-day agents show a slight uptick in 1-star ratings.
+- **Shift & Supervisor Effects**: Morning/Evening shifts carry peak volume and most 1-star ratings; supervisor coaching quality cascades directly to team CSAT.
+- **Handling Time**: Neither very short nor very long handling times guarantee high CSAT—resolution quality matters more than raw speed.
 
-**2. Response time negatively correlates with CSAT**
-CSAT 1 ratings show significantly wider spread in response times with outliers reaching 4,000–6,000 minutes. CSAT 5 ratings cluster at lower response times. The regression plot confirms a negative slope.
+## Tech Stack
 
-**3. Email channel consistently underperforms**
-Outcall and Inbound channels achieve higher average CSAT scores. Email support lags — likely due to the asynchronous nature of the channel and lack of real-time problem resolution.
+| Layer | Technology |
+|---|---|
+| Data Wrangling | Python, `pandas`, `numpy` |
+| Visualization | `matplotlib`, `seaborn` |
+| Preprocessing / ML | `scikit-learn` (`LabelEncoder`, `StandardScaler`, `train_test_split`) |
+| Environment | Jupyter Notebook / Google Colab |
 
-**4. Agent tenure matters — but not linearly**
-"On Job Training" (0–30 days) agents have the highest 1-star ratio. Agents in the 61–90 day bucket perform best. Agents with >90 days experience show an unexpected uptick in 1-star ratings — suggesting that long-tenure agents may benefit from refresher coaching.
+## Getting Started
 
-**5. Shift timing impacts volume and quality**
-Morning and Evening shifts handle the highest ticket volumes and also generate the most 1-star ratings. Strategic placement of top-performing agents during these windows could reduce negative feedback.
-
-**6. Supervisor quality cascades to agent performance**
-Analysis of a below-average supervisor's team (example: Oliver Nguyen) showed that while some individual agents performed well, others consistently dragged down team CSAT — pointing to gaps in supervisory coaching rather than just agent skill.
-
-**7. Handling time is not a reliable satisfaction proxy**
-Very short interactions sometimes produced low CSAT (unresolved issues), while very long ones also produced low CSAT (poor experience). Resolution quality matters more than speed.
-
----
-
-## Recommendations
-
-- **Reduce response time** for pending tickets, especially during peak morning/evening shifts
-- **Improve email channel** — better templates, SLA enforcement, and agent training for async communication
-- **Target tenure-based coaching**: intensive support for 0–30 day agents; refresher programs for >90 day agents
-- **Reallocate top-performing agents** to high-volume shifts to buffer satisfaction scores
-- **Supervisor-level intervention** for teams with below-average CSAT — individual agent performance alone is insufficient
-
----
+```bash
+git clone https://github.com/aswinkj2006/Flipkart-CSAT-Analysis.git
+cd Flipkart-CSAT-Analysis
+pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+jupyter notebook Flipkart_Project_Aswin.ipynb
+```
 
 ## Project Structure
 
-```
-Flipkart-CSAT-Analysis/
-├── Flipkart_Project_Aswin.ipynb   # Full analysis notebook
-├── data_analysis_simplified.ipynb   # Simplified analysis notebook
-├── README.md                      # This file
-└── Customer_support_data.csv      # Dataset (85,907 rows)
+```text
+├── assets/readme/                   # README hero SVG
+├── Customer_support_data.csv        # Support tickets dataset (85,907 rows)
+├── Flipkart_Project_Aswin.ipynb     # Full UBM & preprocessing notebook
+└── data_analysis_simplified.ipynb   # Concise EDA notebook
 ```
 
----
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## Author
 
-**Aswin K J** — B.Tech AI & ML, SNS College of Technology  
-Completed as part of the AIML/Data Analytics Internship at LabMentix EdTech  
-[LinkedIn](https:///www.linkedin.com/in/aswinkj) · [GitHub](https://github.com/aswinkj2006)
+**Aswin K J** — [@aswinkj2006](https://github.com/aswinkj2006) · [LinkedIn](https://www.linkedin.com/in/aswinkj2006/)
